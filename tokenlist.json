@@ -1,0 +1,21 @@
+{
+  "name": "SHIB Educational Token List",
+  "logoURI": "https://raw.githubusercontent.com/Kaimati50/shib-token-assets/main/logo.png",
+  "keywords": ["educational", "experimental", "ethereum"],
+  "timestamp": "2026-12-05T16:30:00.000Z",
+  "tokens": [
+    {
+      "chainId": 1,
+      "address": "0x95ad383c0507de262aa44c084f043e8390d4c4ce",
+      "name": "SHIBA INU",
+      "symbol": "SHIB",
+      "decimals": 18,
+      "logoURI": "https://raw.githubusercontent.com/Kaimati50/shib-token-assets/main/logo.png"
+    }
+  ],
+  "version": {
+    "major": 1,
+    "minor": 0,
+    "patch": 0
+  }
+}
