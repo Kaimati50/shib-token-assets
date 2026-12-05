@@ -1,0 +1,10 @@
+
+{
+  "name": "SHIBA INU",
+  "symbol": "SHIB",
+  "decimals": 18,
+  "chainId": 1,
+  "address": "0x95ad383c0507de262aa44c084f043e8390d4c4ce",
+  "logoURI": "https://raw.githubusercontent.com/Kaimati50/shib-token-assets/main/logo.png",
+  "description": "An independent educational SHIB-like ERC-20 token project deployed on Ethereum Mainnet. Not affiliated with the original Shiba Inu project."
+}
