@@ -1,46 +1,379 @@
 
-<section>
-  <h2>Project documentation</h2>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <p>
-    <a href="https://github.com/Kaimati50/shib-token-assets/blob/main/whitepaper.md"
-       target="_blank" rel="noopener noreferrer">
-      Read the whitepaper
-    </a>
-  </p>
+  <title>SHIBA INU (SHIB) — Educational Project</title>
 
-  <p>
-    <a href="https://github.com/Kaimati50/shib-token-assets/blob/main/tokenomics.md"
-       target="_blank" rel="noopener noreferrer">
-      Tokenomics
-    </a>
-  </p>
+  <meta name="description" content="An independent educational ERC-20 token experiment deployed on Ethereum Mainnet.">
 
-  <p>
-    <a href="https://github.com/Kaimati50/shib-token-assets/blob/main/contract-details.md"
-       target="_blank" rel="noopener noreferrer">
-      Contract details
-    </a>
-  </p>
+  <meta name="theme-color" content="#101014">
 
-  <p>
-    <a href="https://github.com/Kaimati50/shib-token-assets/blob/main/security-and-risks.md"
-       target="_blank" rel="noopener noreferrer">
-      Security and risks
-    </a>
-  </p>
+  <link rel="icon" type="image/png"
+    href="logo.png">
 
-  <p>
-    <a href="https://github.com/Kaimati50/shib-token-assets/blob/main/links-and-resources.md"
-       target="_blank" rel="noopener noreferrer">
-      Links and resources
-    </a>
-  </p>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-  <p>
-    <a href="https://github.com/Kaimati50/shib-token-assets"
-       target="_blank" rel="noopener noreferrer">
-      Source repository on GitHub
-    </a>
-  </p>
-</section>
+    body {
+      margin: 0;
+      background: #101014;
+      color: #f5f5f5;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    header {
+      text-align: center;
+      padding: 65px 20px 35px;
+    }
+
+    header img {
+      width: 145px;
+      height: 145px;
+      object-fit: contain;
+      border-radius: 24px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin: 18px 0 5px;
+    }
+
+    .subtitle {
+      color: #aaa;
+    }
+
+    main {
+      max-width: 850px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    section {
+      background: #1c1c23;
+      border: 1px solid #33333d;
+      border-radius: 14px;
+      padding: 24px;
+      margin: 18px 0;
+    }
+
+    h2 {
+      margin-top: 0;
+    }
+
+    .address {
+      overflow-wrap: anywhere;
+      background: #101014;
+      padding: 13px;
+      border-radius: 8px;
+      font-family: monospace;
+    }
+
+    a {
+      color: #ff9b42;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 11px 16px;
+      margin: 7px 5px 0 0;
+      background: #e85b27;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .button:hover {
+      background: #ff783d;
+    }
+
+    .notice {
+      border-left: 4px solid #e85b27;
+      padding-left: 14px;
+      color: #ccc;
+    }
+
+    .muted {
+      color: #aaa;
+    }
+
+    footer {
+      text-align: center;
+      color: #888;
+      padding: 30px 15px;
+      font-size: .9rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <img src="logo.png" alt="SHIB Educational Project logo">
+
+    <h1>SHIBA INU (SHIB)</h1>
+
+    <div class="subtitle">
+      Independent Educational Token Project
+    </div>
+
+    <p class="muted">
+      Ethereum Mainnet · ERC-20
+    </p>
+  </header>
+
+  <main>
+
+    <!-- ABOUT THE PROJECT -->
+
+    <section>
+      <h2>About the project</h2>
+
+      <p>
+        SHIB is an independent educational ERC-20 token
+        experiment created by a group of friends to explore
+        smart contracts, deterministic deployment,
+        blockchain verification and decentralized
+        exchange mechanics.
+      </p>
+
+      <p class="notice">
+        This project is independently developed and is not
+        affiliated with, endorsed by, or officially connected
+        to the original Shiba Inu project or its developers.
+      </p>
+    </section>
+
+
+    <!-- TOKEN INFORMATION -->
+
+    <section>
+      <h2>Token information</h2>
+
+      <p><strong>Network:</strong> Ethereum Mainnet</p>
+
+      <p><strong>Standard:</strong> ERC-20</p>
+
+      <p><strong>Name:</strong> SHIBA INU</p>
+
+      <p><strong>Symbol:</strong> SHIB</p>
+
+      <p><strong>Decimals:</strong> 18</p>
+
+      <p>
+        <strong>Initial supply:</strong>
+        1,000,000,000,000,000 SHIB
+      </p>
+
+      <p><strong>Chain ID:</strong> 1</p>
+
+      <p><strong>Contract address:</strong></p>
+
+      <div class="address">
+        0x95ad383c0507de262aa44c084f043e8390d4c4ce
+      </div>
+
+      <a class="button"
+         href="https://etherscan.io/address/0x95ad383c0507de262aa44c084f043e8390d4c4ce#code"
+         target="_blank"
+         rel="noopener noreferrer">
+        View verified contract
+      </a>
+
+      <button class="button"
+              type="button"
+              id="addShibToken">
+        Add SHIB to MetaMask
+      </button>
+
+      <p class="muted" id="walletStatus">
+        Connect your Ethereum wallet to request token import.
+      </p>
+
+    </section>
+
+
+    <!-- PROJECT DOCUMENTATION -->
+
+    <section>
+      <h2>Project documentation</h2>
+
+      <p>
+        <a href="https://github.com/Kaimati50/shib-token-assets/blob/main/whitepaper.md"
+           target="_blank" rel="noopener noreferrer">
+          Read the whitepaper
+        </a>
+      </p>
+
+      <p>
+        <a href="https://github.com/Kaimati50/shib-token-assets/blob/main/tokenomics.md"
+           target="_blank" rel="noopener noreferrer">
+          Tokenomics
+        </a>
+      </p>
+
+      <p>
+        <a href="https://github.com/Kaimati50/shib-token-assets/blob/main/contract-details.md"
+           target="_blank" rel="noopener noreferrer">
+          Contract details
+        </a>
+      </p>
+
+      <p>
+        <a href="https://github.com/Kaimati50/shib-token-assets/blob/main/security-and-risks.md"
+           target="_blank" rel="noopener noreferrer">
+          Security and risks
+        </a>
+      </p>
+
+      <p>
+        <a href="https://github.com/Kaimati50/shib-token-assets/blob/main/links-and-resources.md"
+           target="_blank" rel="noopener noreferrer">
+          Links and resources
+        </a>
+      </p>
+
+      <p>
+        <a href="https://github.com/Kaimati50/shib-token-assets"
+           target="_blank" rel="noopener noreferrer">
+          Source repository on GitHub
+        </a>
+      </p>
+    </section>
+
+
+    <!-- IMPORTANT RISKS -->
+
+    <section>
+      <h2>Important risks</h2>
+
+      <p>
+        This is an experimental educational project.
+        It has no guaranteed monetary value, no promised
+        returns and no guaranteed commercial utility.
+      </p>
+
+      <p>
+        The token is not presented as an investment product.
+        Blockchain transactions are irreversible, and users
+        should independently verify contract addresses before
+        interacting.
+      </p>
+
+      <p>
+        No independent security audit is claimed by this website.
+      </p>
+
+      <p>
+        The project does not currently claim exchange listings
+        or guaranteed liquidity.
+      </p>
+    </section>
+
+
+    <!-- CONTACT -->
+
+    <section>
+      <h2>Contact the project</h2>
+
+      <p><strong>SHIB Education Team</strong></p>
+
+      <p>
+        For project information, educational enquiries and
+        general correspondence, contact:
+      </p>
+
+      <p>
+        <a href="mailto:shib.education.team@gmail.com">
+          shib.education.team@gmail.com
+        </a>
+      </p>
+
+      <p class="muted">
+        This is the project's designated public contact email.
+      </p>
+
+      <p class="notice">
+        The SHIB Educational Project is an independent
+        experiment and has no official relationship with
+        the original Shiba Inu project.
+      </p>
+    </section>
+
+  </main>
+
+
+  <footer>
+    Independent educational project · Ethereum Mainnet · 2026
+    <br>
+    SHIB Educational Project
+  </footer>
+
+
+  <!-- METAMASK TOKEN IMPORT -->
+
+  <script>
+    const addButton = document.getElementById("addShibToken");
+    const walletStatus = document.getElementById("walletStatus");
+
+    addButton.addEventListener("click", async function () {
+
+      if (!window.ethereum) {
+        walletStatus.textContent =
+          "MetaMask was not detected. Please open this page in a browser with MetaMask installed.";
+        return;
+      }
+
+      try {
+
+        const chainId = await window.ethereum.request({
+          method: "eth_chainId"
+        });
+
+        if (chainId !== "0x1") {
+          walletStatus.textContent =
+            "Please switch MetaMask to Ethereum Mainnet and try again.";
+          return;
+        }
+
+        const result = await window.ethereum.request({
+          method: "wallet_watchAsset",
+          params: {
+            type: "ERC20",
+            options: {
+              address: "0x95ad383c0507de262aa44c084f043e8390d4c4ce",
+              symbol: "SHIB",
+              decimals: 18,
+              image: "https://raw.githubusercontent.com/Kaimati50/shib-token-assets/main/logo.png"
+            }
+          }
+        });
+
+        if (result) {
+          walletStatus.textContent =
+            "MetaMask accepted the token addition request.";
+        } else {
+          walletStatus.textContent =
+            "The token addition was not completed.";
+        }
+
+      } catch (error) {
+
+        walletStatus.textContent =
+          "MetaMask request failed: " + error.message;
+
+      }
+
+    });
+  </script>
+
+</body>
+</html>
