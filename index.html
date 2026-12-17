@@ -152,7 +152,52 @@
       </p>
     </section>
 
+    <!-- FOUNDING TEAM -->
 
+    <section>
+      <h2>Founding Team</h2>
+
+      <p>
+        The project was initiated by three contributors with
+        responsibilities spanning blockchain research, project
+        coordination, security considerations and project financing.
+      </p>
+
+      <div class="founder">
+        <h3>J. Ibrahim &mdash; Solidity Development and Research</h3>
+
+        <p>
+          Responsible for project research, adapting and configuring
+          the Solidity smart contract, deployment, and exploring
+          blockchain infrastructure and token mechanics.
+        </p>
+      </div>
+
+      <div class="founder">
+        <h3>Richard Ngugi &mdash; Project Coordination and Security</h3>
+
+        <p>
+          Responsible for coordinating project activities,
+          supporting technical oversight, and contributing
+          to project security considerations.
+        </p>
+      </div>
+
+      <div class="founder">
+        <h3>R. Mwangi &mdash; Finance</h3>
+
+        <p>
+          Provided financial support for the project, enabling
+          its development, deployment and ongoing research.
+        </p>
+      </div>
+
+      <p class="muted">
+        The biographies describe project responsibilities and
+        contributions. They do not represent claims of independent
+        security certification or external professional endorsement.
+      </p>
+    </section>
     <!-- TOKEN INFORMATION -->
 
     <section>
@@ -318,62 +363,194 @@
   </footer>
 
 
-  <!-- METAMASK TOKEN IMPORT -->
+  
+<!-- METAMASK WALLET INTEGRATION -->
+<script>
+(() => {
+  const TOKEN = "0x95ad383c0507de262aa44c084f043e8390d4c4ce";
+  const LOGO = "https://raw.githubusercontent.com/Kaimati50/shib-token-assets/main/logo.png";
 
-  <script>
-    const addButton = document.getElementById("addShibToken");
-    const walletStatus = document.getElementById("walletStatus");
+  const addButton = document.getElementById("addShibToken");
+  const walletStatus = document.getElementById("walletStatus");
 
-    addButton.addEventListener("click", async function () {
+  // Create a separate wallet connection button.
+  const connectButton = document.createElement("button");
+  connectButton.type = "button";
+  connectButton.className = "button";
+  connectButton.textContent = "Connect Wallet";
+  addButton.parentNode.insertBefore(connectButton, addButton);
 
-      if (!window.ethereum) {
+  // Create a balance display.
+  const balanceDisplay = document.createElement("p");
+  balanceDisplay.className = "muted";
+  balanceDisplay.textContent = "SHIB balance: Not connected";
+  walletStatus.parentNode.insertBefore(balanceDisplay, walletStatus);
+
+  let currentAccount = null;
+
+  function formatBalance(raw, decimals) {
+    const base = 10n ** BigInt(decimals);
+    const whole = raw / base;
+    const fraction = (raw % base)
+      .toString()
+      .padStart(decimals, "0")
+      .replace(/0+$/, "");
+
+    return whole.toLocaleString("en-US") +
+      (fraction ? "." + fraction : "");
+  }
+
+  async function readBalance(account) {
+    const paddedAddress = account.toLowerCase().replace("0x", "");
+
+    const [balanceHex, decimalsHex] = await Promise.all([
+      window.ethereum.request({
+        method: "eth_call",
+        params: [{
+          to: TOKEN,
+          data: "0x70a08231" + paddedAddress.padStart(64, "0")
+        }, "latest"]
+      }),
+      window.ethereum.request({
+        method: "eth_call",
+        params: [{
+          to: TOKEN,
+          data: "0x313ce567"
+        }, "latest"]
+      })
+    ]);
+
+    const balance = BigInt(balanceHex);
+    const decimals = Number(BigInt(decimalsHex));
+
+    balanceDisplay.textContent =
+      "SHIB balance: " + formatBalance(balance, decimals) + " SHIB";
+  }
+
+  async function refreshWallet(requestConnection = false) {
+    if (!window.ethereum) {
+      walletStatus.textContent =
+        "MetaMask was not detected. Please open this website in Chrome with MetaMask installed.";
+      balanceDisplay.textContent = "SHIB balance: Unavailable";
+      return;
+    }
+
+    try {
+      const chainId = await window.ethereum.request({
+        method: "eth_chainId"
+      });
+
+      if (chainId !== "0x1") {
+        currentAccount = null;
         walletStatus.textContent =
-          "MetaMask was not detected. Please open this page in a browser with MetaMask installed.";
+          "Please switch MetaMask to Ethereum Mainnet.";
+        balanceDisplay.textContent = "SHIB balance: Wrong network";
         return;
       }
 
-      try {
+      let accounts;
 
-        const chainId = await window.ethereum.request({
-          method: "eth_chainId"
+      if (requestConnection) {
+        accounts = await window.ethereum.request({
+          method: "eth_requestAccounts"
         });
-
-        if (chainId !== "0x1") {
-          walletStatus.textContent =
-            "Please switch MetaMask to Ethereum Mainnet and try again.";
-          return;
-        }
-
-        const result = await window.ethereum.request({
-          method: "wallet_watchAsset",
-          params: {
-            type: "ERC20",
-            options: {
-              address: "0x95ad383c0507de262aa44c084f043e8390d4c4ce",
-              symbol: "SHIB",
-              decimals: 18,
-              image: "https://raw.githubusercontent.com/Kaimati50/shib-token-assets/main/logo.png"
-            }
-          }
+      } else {
+        accounts = await window.ethereum.request({
+          method: "eth_accounts"
         });
-
-        if (result) {
-          walletStatus.textContent =
-            "MetaMask accepted the token addition request.";
-        } else {
-          walletStatus.textContent =
-            "The token addition was not completed.";
-        }
-
-      } catch (error) {
-
-        walletStatus.textContent =
-          "MetaMask request failed: " + error.message;
-
       }
 
-    });
-  </script>
+      if (!accounts.length) {
+        currentAccount = null;
+        walletStatus.textContent =
+          "MetaMask detected. Connect your wallet to view your SHIB balance.";
+        balanceDisplay.textContent = "SHIB balance: Not connected";
+        return;
+      }
 
+      currentAccount = accounts[0];
+
+      walletStatus.textContent =
+        "Connected wallet: " + currentAccount;
+
+      await readBalance(currentAccount);
+
+    } catch (error) {
+      walletStatus.textContent =
+        "Wallet error: " + error.message;
+      balanceDisplay.textContent = "SHIB balance: Unavailable";
+    }
+  }
+
+  connectButton.addEventListener("click", () => {
+    refreshWallet(true);
+  });
+
+  addButton.addEventListener("click", async () => {
+    if (!window.ethereum) {
+      walletStatus.textContent = "MetaMask was not detected.";
+      return;
+    }
+
+    try {
+      const chainId = await window.ethereum.request({
+        method: "eth_chainId"
+      });
+
+      if (chainId !== "0x1") {
+        walletStatus.textContent =
+          "Please switch MetaMask to Ethereum Mainnet.";
+        return;
+      }
+
+      const accounts = await window.ethereum.request({
+        method: "eth_requestAccounts"
+      });
+
+      if (!accounts.length) {
+        walletStatus.textContent = "No wallet account selected.";
+        return;
+      }
+
+      const result = await window.ethereum.request({
+        method: "wallet_watchAsset",
+        params: {
+          type: "ERC20",
+          options: {
+            address: TOKEN,
+            symbol: "SHIB",
+            decimals: 18,
+            image: LOGO
+          }
+        }
+      });
+
+      walletStatus.textContent = result
+        ? "MetaMask accepted the SHIB token addition request."
+        : "Token addition was not completed.";
+
+      await refreshWallet(false);
+
+    } catch (error) {
+      walletStatus.textContent =
+        "Token import error: " + error.message;
+    }
+  });
+
+  if (window.ethereum && window.ethereum.on) {
+    window.ethereum.on("accountsChanged", () => {
+      refreshWallet(false);
+    });
+
+    window.ethereum.on("chainChanged", () => {
+      refreshWallet(false);
+    });
+  }
+
+  // Check for an already-connected wallet without prompting.
+  refreshWallet(false);
+
+})();
+</script>
 </body>
 </html>
